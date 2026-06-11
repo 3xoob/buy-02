@@ -325,7 +325,7 @@ Add a product to cart:
 curl -X POST http://localhost:18080/api/cart/items \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer <client-token>' \
-  -d '{"productId":"<product-id>","sellerId":"<seller-id>","name":"Laptop","price":120.5,"quantity":1,"imageUrl":null}'
+  -d '{"productId":"<product-id>","quantity":1}'
 ```
 
 Checkout with Pay on Delivery:
@@ -485,7 +485,7 @@ Current verified audit status:
 | SonarQube Docker analysis | Configured | `http://localhost:9000/dashboard?id=buy-02-ecommerce` |
 | SonarQube quality gate | Configured | Project key `buy-02-ecommerce`, gate `Buy-02 Audit Gate` |
 | GitHub Actions quality check | Configured | Required check `SonarQube Quality Gate / Analyze code quality` |
-| Pull request workflow | Required | Open PRs against the `buy-02` repository before merging to `main` |
+| Pull request workflow | Required | Open PRs against the `buy-02` repository before merging to `master` |
 | Branch protection | Recommended | Pull request review, required status check, strict checks, and admin enforcement should be enabled on the submitted repository |
 | Jenkins pipeline | Configured | `Jenkinsfile` includes build, test, quality gate, package, deploy, health-check, and rollback stages |
 | Jenkins email notification | Configured | Email subject uses `Buy-02 SUCCESS` |
@@ -494,7 +494,7 @@ Audit URLs:
 
 ```text
 SonarQube: http://localhost:9000/dashboard?id=buy-02-ecommerce
-Git repository: https://learn.reboot01.com/git/aabdulhu/buy-02
+Git repository: https://github.com/3xoob/buy-02
 Jenkins job: buy02-pipeline
 ```
 
@@ -511,7 +511,7 @@ Secrets used for Jenkins, SonarQube, JWT signing, and SMTP are stored in Jenkins
 
 This project includes a Jenkins pipeline that automates checkout, tool validation, backend tests, frontend tests, Docker builds, Docker Compose deployment, health verification, rollback, JUnit report publishing, and email notifications.
 
-Audit verification uses a GitHub webhook pointed at Jenkins `/github-webhook/` so pushes to `main` trigger the pipeline automatically.
+Audit verification uses a GitHub webhook pointed at Jenkins `/github-webhook/` so pushes to `master` trigger the pipeline automatically.
 
 CI/CD files:
 
@@ -628,7 +628,7 @@ Job type: Pipeline
 Definition: Pipeline script from SCM
 SCM: Git
 Repository URL: <your GitHub repository URL>
-Branch: main
+Branch: master
 Script Path: Jenkinsfile
 ```
 
@@ -648,7 +648,7 @@ Content type: application/json
 Events: Push events
 ```
 
-After this, every push to `main` should start the pipeline automatically. If Jenkins runs on a private machine, expose Jenkins with a reachable URL or use a tunnel/reverse proxy for webhook delivery.
+After this, every push to `master` should start the pipeline automatically. If Jenkins runs on a private machine, expose Jenkins with a reachable URL or use a tunnel/reverse proxy for webhook delivery.
 
 ### Parameterized Builds
 
@@ -827,7 +827,7 @@ Create a local project in SonarQube with:
 ```text
 Project key: buy-02-ecommerce
 Project name: Buy-02 E-Commerce Microservices
-Main branch: main
+Main branch: master
 ```
 
 Create an analysis token:
@@ -922,8 +922,8 @@ The Jenkins `Quality Gate` stage polls SonarQube and exits with a non-zero statu
 The workflow `.github/workflows/sonarqube.yml` runs on:
 
 ```text
-push to main/develop
-pull_request to main/develop
+push to master/main/develop
+pull_request to master/main/develop
 weekly scheduled scan
 manual workflow_dispatch
 ```
@@ -943,7 +943,7 @@ Recommended branch protection:
 
 ```text
 Settings > Branches > Branch protection rules
-Branch name pattern: main
+Branch name pattern: master
 Require a pull request before merging: enabled
 Require approvals: 1 or more
 Require status checks to pass before merging: enabled
@@ -976,7 +976,7 @@ All code changes should follow this process:
 
 ```text
 Create a feature branch.
-Open a pull request into main.
+Open a pull request into master.
 Wait for Jenkins and GitHub Actions checks.
 Review SonarQube issues, vulnerabilities, code smells, duplication, coverage, and security hotspots.
 Fix all blocker, critical, and major issues before approval.
